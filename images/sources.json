@@ -1,0 +1,199 @@
+{
+ "tongbenma": {
+  "entry": "铜奔马",
+  "src": "https://bkimg.cdn.bcebos.com/pic/f31fbe096b63f6246b60ff70bc18fcf81a4c510f0509?x-bce-process=image/resize,m_lfit,w_1000,limit_1/quality,Q_70",
+  "w": 900,
+  "h": 900,
+  "kb": 54
+ },
+ "caotao": {
+  "entry": "人头形器口彩陶瓶",
+  "src": "https://bkimg.cdn.bcebos.com/pic/d009b3de9c82d158ccbf38b1bb560ed8bc3eb135e425?x-bce-process=image/resize,m_lfit,w_1000,limit_1/quality,Q_70",
+  "w": 900,
+  "h": 900,
+  "kb": 48
+ },
+ "manao": {
+  "entry": "镶金兽首玛瑙杯",
+  "src": "https://bkimg.cdn.bcebos.com/pic/f9198618367adab44aedb00cdc81a41c8701a18b4e7c?x-bce-process=image/resize,m_lfit,w_1200,limit_1/quality,Q_70",
+  "w": 900,
+  "h": 894,
+  "kb": 46
+ },
+ "wuma": {
+  "entry": "舞马衔杯纹银壶",
+  "src": "https://bkimg.cdn.bcebos.com/pic/80cb39dbb6fd5266d01625153c44802bd40735fa9824?x-bce-process=image/resize,m_lfit,w_1000,limit_1/quality,Q_70",
+  "w": 674,
+  "h": 900,
+  "kb": 64
+ },
+ "lianhe": {
+  "entry": "莲鹤方壶",
+  "src": "https://bkimg.cdn.bcebos.com/pic/c83d70cf3bc79f3d5fa5cbd1baa1cd11738b298e?x-bce-process=image/format,f_auto/resize,m_lfit,limit_1,w_1200",
+  "w": 661,
+  "h": 900,
+  "kb": 94
+ },
+ "gudi": {
+  "entry": "贾湖骨笛",
+  "src": "https://bkimg.cdn.bcebos.com/pic/b03533fa828ba61ee40da03a4934970a314e59c7?x-bce-process=image/resize,m_lfit,w_1000,limit_1/quality,Q_70",
+  "w": 396,
+  "h": 227,
+  "kb": 17
+ },
+ "niaozun": {
+  "entry": "晋侯鸟尊",
+  "src": "https://bkimg.cdn.bcebos.com/pic/c8177f3e6709c93d70cf2c0b1161efdcd100bba1fe81?x-bce-process=image/resize,m_lfit,w_1000,limit_1/quality,Q_70",
+  "w": 444,
+  "h": 588,
+  "kb": 41
+ },
+ "yubi": {
+  "entry": "鲁国大玉璧",
+  "src": "https://bkimg.cdn.bcebos.com/pic/b999a9014c086e061d950361ff596cf40ad162d95dc5?x-bce-process=image/resize,m_lfit,w_1000,limit_1/quality,Q_70",
+  "w": 880,
+  "h": 624,
+  "kb": 31
+ },
+ "jinguan": {
+  "entry": "鹰顶金冠饰",
+  "src": "https://bkimg.cdn.bcebos.com/pic/8d5494eef01f3a292df5090b0d79ab315c6035a8d6fb?x-bce-process=image/resize,m_lfit,w_1000,limit_1/quality,Q_70",
+  "w": 432,
+  "h": 432,
+  "kb": 37
+ },
+ "tongniu": {
+  "entry": "西夏鎏金铜牛",
+  "src": "https://bkimg.cdn.bcebos.com/pic/d1a20cf431adcbef7609f2bd0df339dda3cc7cd93141?x-bce-process=image/resize,m_lfit,w_1000,limit_1/quality,Q_70",
+  "w": 683,
+  "h": 518,
+  "kb": 33
+ },
+ "che": {
+  "entry": "秦陵铜车马",
+  "src": "https://bkimg.cdn.bcebos.com/pic/d439b6003af33a87ce841dd9c85c10385243b503?x-bce-process=image/resize,m_lfit,w_1000,limit_1/quality,Q_70",
+  "w": 660,
+  "h": 420,
+  "kb": 31
+ },
+ "shenshu": {
+  "entry": "青铜神树",
+  "src": "https://bkimg.cdn.bcebos.com/pic/a71ea8d3fd1f41349a3fa9ad2b1f95cad0c85edc?x-bce-process=image/resize,m_lfit,w_1000,limit_1/quality,Q_70",
+  "w": 675,
+  "h": 900,
+  "kb": 93
+ },
+ "shanshui": {
+  "entry": "千里江山图",
+  "src": "https://bkimg.cdn.bcebos.com/pic/8cb1cb1349540923d1b1d0439d58d109b3de4936?x-bce-process=image/resize,m_lfit,w_1000,limit_1/quality,Q_70",
+  "w": 800,
+  "h": 729,
+  "kb": 103
+ },
+ "intro_video": {
+  "entry": "壶口瀑布（Hukou Waterfall, Oct 6 2023）",
+  "artist": "A Chinese ID",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons",
+  "note": "裁切、稳定、转码为 intro.mp4"
+ },
+ "intro_poster": {
+  "entry": "壶口瀑布静帧",
+  "source": "由 intro.mp4 截取"
+ },
+ "hh_aerial": {
+  "entry": "黄河晋陕峡谷航拍",
+  "source": "新浪图片",
+  "note": "经 Bing 图片检索"
+ },
+ "bg_wash": {
+  "entry": "平台底纹",
+  "source": "由 hh_aerial 去饱和/柔焦合成"
+ },
+ "bg_hero": {
+  "entry": "河卷背景",
+  "source": "由 hh_aerial 合成"
+ },
+ "hh_river": {
+  "entry": "河道掩膜",
+  "source": "由 hh_aerial 分割"
+ },
+ "qjs_wide": {
+  "entry": "千里江山图（局部）",
+  "source": "百度百科词条"
+ },
+ "hh_qianjin": {
+  "entry": "黄河在前进（谢瑞阶）",
+  "source": "百度百科词条"
+ },
+ "prov_all": {
+  "entry": "Qiankun Bend.jpg",
+  "artist": "Fanghong",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Qiankun_Bend.jpg"
+ },
+ "prov_qinghai": {
+  "entry": "贵德黄河01.jpg",
+  "artist": "西安兵马俑",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/%E8%B4%B5%E5%BE%B7%E9%BB%84%E6%B2%B301.jpg"
+ },
+ "prov_sichuan": {
+  "entry": "若尔盖 黄河九曲第一湾景区 03.jpg",
+  "artist": "Liuxingy",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/%E8%8B%A5%E5%B0%94%E7%9B%96_%E9%BB%84%E6%B2%B3%E4%B9%9D%E6%9B%B2%E7%AC%AC%E4%B8%80%E6%B9%BE%E6%99%AF%E5%8C%BA_03.jpg"
+ },
+ "prov_gansu": {
+  "entry": "景泰 黄河石林景区之黄河与崖壁 01.jpg",
+  "artist": "Liuxingy",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/%E6%99%AF%E6%B3%B0_%E9%BB%84%E6%B2%B3%E7%9F%B3%E6%9E%97%E6%99%AF%E5%8C%BA%E4%B9%8B%E9%BB%84%E6%B2%B3%E4%B8%8E%E5%B4%96%E5%A3%81_01.jpg"
+ },
+ "prov_ningxia": {
+  "entry": "沙坡头黄河大转弯 - panoramio.jpg",
+  "artist": "mayanming",
+  "license": "CC BY-SA 3.0",
+  "source": "Wikimedia Commons",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/%E6%B2%99%E5%9D%A1%E5%A4%B4%E9%BB%84%E6%B2%B3%E5%A4%A7%E8%BD%AC%E5%BC%AF_-_panoramio.jpg"
+ },
+ "prov_neimenggu": {
+  "entry": "准格尔旗与清水河县 老牛湾黄河大峡谷.jpg",
+  "artist": "Liuxingy",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/%E5%87%86%E6%A0%BC%E5%B0%94%E6%97%97%E4%B8%8E%E6%B8%85%E6%B0%B4%E6%B2%B3%E5%8E%BF_%E8%80%81%E7%89%9B%E6%B9%BE%E9%BB%84%E6%B2%B3%E5%A4%A7%E5%B3%A1%E8%B0%B7.jpg"
+ },
+ "prov_shaanxi": {
+  "entry": "Qiankun Bend.jpg",
+  "artist": "Fanghong",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Qiankun_Bend.jpg"
+ },
+ "prov_shanxi": {
+  "entry": "20260810 Yellow River between Yulin, Shaanxi and Lüliang, Shanxi.jpg",
+  "artist": "Windmemories",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/20260810_Yellow_River_between_Yulin%2C_Shaanxi_and_L%C3%BCliang%2C_Shanxi.jpg"
+ },
+ "prov_henan": {
+  "entry": "20260810 Yellow River in Zhengzhou and Jiaozuo.jpg",
+  "artist": "Windmemories",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/20260810_Yellow_River_in_Zhengzhou_and_Jiaozuo.jpg"
+ },
+ "prov_shandong": {
+  "entry": "黄河入海口 PANO0003.jpg",
+  "artist": "David290",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/%E9%BB%84%E6%B2%B3%E5%85%A5%E6%B5%B7%E5%8F%A3_PANO0003.jpg"
+ }
+}
