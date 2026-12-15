@@ -11,12 +11,11 @@
 <script src="ratings.js"></script>
 <style>
   :root{
-    --paper:#F6F1E3; --card:#FBF7EC; --ink:#2A241C; --ink2:#4C4335; --muted:#8C7C63;
-    --line:#E1D4B8; --line2:#EEE5D0; --gold:#B8863B; --gold2:#D9B679;
-    --rust:#93452F; --teal:#5C7A72;
+    --paper:#F6F1E3; --card:#FBF7EC; --ink:#2A241C; --ink2:#4C4335; --muted:#6E6048;
+    --line:#E1D4B8; --line2:#EEE5D0; --gold:#B8863B; --rust:#93452F; --teal:#4E8A77;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:13px;line-height:1.6;
+  body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:14px;line-height:1.7;
        color:var(--ink2);background:var(--paper);overflow:hidden}
   body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.6;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E")}
@@ -27,61 +26,64 @@
        padding:0 30px;border-bottom:1px solid var(--line)}
   .top h1{font-size:25px;letter-spacing:7px;color:var(--ink);font-weight:700}
   .lede{font-size:11.5px;color:var(--muted);letter-spacing:.9px;border-left:1px solid var(--line);padding-left:16px}
-  .top .meta{margin-left:auto;font-size:10.5px;color:#A4937A;text-align:right;line-height:1.8;letter-spacing:.4px}
+  .top .meta{margin-left:auto;font-size:11px;color:#8A7B66;text-align:right;line-height:1.8;letter-spacing:.4px}
 
   /* 河卷 */
   .hero{position:relative;z-index:1;height:250px;border-bottom:1px solid var(--line);overflow:hidden;
        background:linear-gradient(180deg,#FCF8EF 0%,#F7F0DF 100%)}
   .hero-bg{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center 52%;
-           opacity:0;filter:saturate(.85) contrast(.96) brightness(1.02)}
+           opacity:0;filter:saturate(.85) contrast(.96) brightness(1.02);transition:opacity .8s ease}
   .hero-bg.on{opacity:.92}
   .hero-veil{position:absolute;inset:0;z-index:1;pointer-events:none;
     background:linear-gradient(180deg,rgba(252,248,239,.88) 0%,rgba(251,246,235,.28) 28%,rgba(251,246,235,.04) 52%,rgba(249,242,226,.34) 100%)}
   .hero > svg{position:relative;z-index:2}
   .hero .dots{z-index:2}
   .hero-tag,.hero-count{z-index:3;text-shadow:0 1px 8px rgba(255,252,244,.95)}
-  .hero-credit{position:absolute;left:30px;bottom:8px;z-index:3;font-size:9.5px;letter-spacing:.3px;
+  .hero-credit{position:absolute;left:30px;bottom:8px;z-index:3;font-size:11px;letter-spacing:.3px;
                color:rgba(90,70,45,.72);text-shadow:0 1px 6px rgba(255,252,244,.9)}
   .hero svg{position:absolute;inset:0;width:100%;height:100%}
-  .hero-tag{position:absolute;left:30px;top:15px;font-size:10.5px;letter-spacing:4px;color:#B29A72}
-  .hero-count{position:absolute;right:30px;top:10px;font-size:11px;color:#A4937A;letter-spacing:1px}
+  .hero-tag{position:absolute;left:30px;top:15px;font-size:11px;letter-spacing:4px;color:#B29A72}
+  .hero-count{position:absolute;right:30px;top:10px;font-size:11px;color:#8A7B66;letter-spacing:1px}
   .hero-count b{font-family:"Noto Serif SC","SimSun",serif;font-size:22px;color:var(--rust);
                 font-weight:600;margin-right:2px;letter-spacing:0}
   .dots{position:absolute;inset:0}
-  .dot{position:absolute;border-radius:50%;background:#8A5A3B;transform:translate(-50%,-50%);
-       cursor:pointer;transition:.15s;opacity:.95;box-shadow:0 0 0 1.5px rgba(251,247,236,.85)}
-  .dot:hover{transform:translate(-50%,-50%) scale(1.7);z-index:6}
-  .dot.dim{opacity:.12}
-  .dot.on{background:var(--rust);box-shadow:0 0 0 3px rgba(184,134,59,.22)}
-  .dot .lbl{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);white-space:nowrap;
+  .dot-btn{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;
+       border:0;background:transparent;padding:0;border-radius:50%;cursor:pointer;
+       display:flex;align-items:center;justify-content:center;z-index:4}
+  .dot{width:var(--s,8px);height:var(--s,8px);border-radius:50%;background:#8A5A3B;transition:.15s;opacity:.95;
+       box-shadow:0 0 0 1.5px rgba(251,247,236,.85);display:block}
+  .dot-btn:hover .dot{transform:scale(1.7)}
+  .dot-btn.dim .dot{opacity:.12}
+  .dot-btn.on .dot{background:var(--rust);box-shadow:0 0 0 3px rgba(184,134,59,.22)}
+  .dot-btn .lbl{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);white-space:nowrap;
        font-size:10px;color:var(--ink);opacity:0;pointer-events:none;transition:.12s;
        background:rgba(251,247,236,.94);border:1px solid var(--line);padding:2px 6px}
-  .dot:hover .lbl{opacity:1;bottom:11px}
-  .pv{position:absolute;font-size:9px;color:#C0AE8C;letter-spacing:3px;transform:translate(-50%,0);
+  .dot-btn:hover .lbl,.dot-btn:focus-visible .lbl{opacity:1;bottom:24px}
+  .pv{position:absolute;font-size:9px;color:#8A7B66;letter-spacing:3px;transform:translate(-50%,0);
       white-space:nowrap;pointer-events:none}
-  .anno{position:absolute;font-size:9.5px;color:#A4937A;letter-spacing:.6px;
+  .anno{position:absolute;font-size:11px;color:#8A7B66;letter-spacing:.6px;
         transform:translate(-50%,0);white-space:nowrap;pointer-events:none}
 
   /* 省图例 */
   .legend{position:relative;z-index:1;height:40px;display:flex;align-items:center;gap:0;
           padding:0 26px;border-bottom:1px solid var(--line2);overflow-x:auto}
-  .chip{font-size:11.5px;color:var(--muted);padding:9px 11px;border-bottom:2px solid transparent;
-        cursor:pointer;white-space:nowrap;letter-spacing:.3px}
+  .chip{font-size:11.5px;color:var(--muted);padding:9px 11px;border:0;border-bottom:2px solid transparent;
+        cursor:pointer;white-space:nowrap;letter-spacing:.3px;background:none;font-family:inherit}
   .chip:hover{color:var(--ink2)}
   .chip.on{color:var(--ink);border-bottom-color:var(--gold)}
   .chip i{display:none}
 
   /* 工具条 */
-  .bar{position:relative;z-index:1;height:46px;display:flex;align-items:center;gap:14px;
-       padding:0 26px;border-bottom:1px solid var(--line)}
+  .bar{position:relative;z-index:1;height:auto;display:flex;align-items:center;gap:14px;
+       padding:10px 26px;border-bottom:1px solid var(--line);flex-wrap:wrap;row-gap:10px}
   .tabs{display:flex;gap:4px}
   .tabs button{border:none;background:none;padding:7px 12px;font-size:12.5px;color:var(--muted);
         cursor:pointer;font-family:inherit;border-bottom:2px solid transparent;letter-spacing:.6px}
   .tabs button:hover{color:var(--ink2)}
   .tabs button.on{color:var(--ink);border-bottom-color:var(--gold);font-weight:600}
-  .filters{margin-left:auto;display:flex;gap:8px;align-items:center}
+  .filters{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   select{padding:4px 6px;border:1px solid var(--line);border-radius:2px;background:transparent;
-         color:var(--ink2);font-size:11.5px;font-family:inherit;outline:none}
+         color:var(--ink2);font-size:11.5px;font-family:inherit}
   .reset{border:1px solid var(--line);background:none;color:var(--muted);padding:4px 9px;
          border-radius:2px;font-size:11.5px;cursor:pointer;font-family:inherit}
   .reset:hover{color:var(--ink2);border-color:#CFBE9E}
@@ -96,8 +98,8 @@
   .reach-card.on{background:#F3E8D0}
   .reach-card.on:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
   .reach-card h5{font-size:13px;color:var(--ink);font-weight:600;letter-spacing:1.5px}
-  .reach-card .rsub{font-size:10.5px;color:#A4937A;margin-top:1px;letter-spacing:.5px}
-  .reach-card .rstats{font-size:10.5px;color:var(--muted);margin-top:5px;display:flex;gap:14px}
+  .reach-card .rsub{font-size:11px;color:#8A7B66;margin-top:1px;letter-spacing:.5px}
+  .reach-card .rstats{font-size:11px;color:var(--muted);margin-top:5px;display:flex;gap:14px}
   .reach-card .rstats b{font-family:"Noto Serif SC","SimSun",serif;font-size:15px;color:var(--ink);
                         margin-right:2px;font-weight:600}
 
@@ -110,7 +112,7 @@
         border-bottom:1px solid var(--line);margin-bottom:18px}
   .kpi{padding:13px 18px;border-left:1px solid var(--line)}
   .kpi:first-child{border-left:none}
-  .kpi .lab{font-size:10px;letter-spacing:2.5px;color:#A4937A}
+  .kpi .lab{font-size:11px;letter-spacing:2.5px;color:#8A7B66}
   .kpi .val{font-family:"Noto Serif SC","SimSun",serif;font-size:30px;color:var(--ink);margin-top:3px;line-height:1.2}
   .kpi .val small{font-size:11px;color:var(--muted);margin-left:3px;font-family:inherit;letter-spacing:0}
   .grid{display:grid;gap:14px}
@@ -119,7 +121,7 @@
   .g-map{grid-template-columns:1.7fr 1fr}
   .card{background:var(--card);border:1px solid var(--line);padding:13px 15px 4px}
   .card h4{font-size:12.5px;color:var(--ink);font-weight:600;letter-spacing:.6px}
-  .card .note{font-size:10.5px;color:#A4937A;margin:3px 0 6px;letter-spacing:.2px}
+  .card .note{font-size:11px;color:#8A7B66;margin:3px 0 6px;letter-spacing:.2px}
   .chart{width:100%;height:280px}
   .chart.tall{height:380px}
   .chart.xtall{height:420px}
@@ -127,9 +129,9 @@
        padding:11px 2px;font-size:11.5px;line-height:1.9;color:#6E6048;margin-top:14px}
   table.data{width:100%;border-collapse:collapse;font-size:11.5px}
   table.data th{text-align:left;color:var(--ink);font-weight:600;border-bottom:1px solid var(--line);
-                padding:7px 8px;font-size:10.5px;letter-spacing:1px}
+                padding:7px 8px;font-size:11px;letter-spacing:1px}
   table.data td{padding:6px 8px;border-bottom:1px solid var(--line2);color:var(--ink2)}
-  .badge{display:inline-block;padding:0 5px;font-size:10px;border:1px solid var(--line);color:var(--muted)}
+  .badge{display:inline-block;padding:0 5px;font-size:11px;border:1px solid var(--line);color:var(--muted)}
   .badge.A{color:var(--teal);border-color:#C9DAD4}
   .badge.B{color:var(--gold);border-color:#E4D3AE}
   .badge.C{color:var(--rust);border-color:#E4C4B8}
@@ -143,15 +145,15 @@
   .sheet h2{font-size:22px;color:var(--ink);letter-spacing:2.5px;font-weight:700}
   .sheet .sub{font-size:11.5px;color:var(--muted);margin-top:6px;letter-spacing:.4px}
   .sheet .close{position:absolute;right:14px;top:10px;border:none;background:none;font-size:20px;
-                color:#B4A288;cursor:pointer}
+                color:#8A7B66;cursor:pointer}
   .mir{width:100%;height:30px;margin-top:18px}
-  .mir-cap{font-size:9.5px;color:#B4A288;letter-spacing:1.2px;margin-top:0}
+  .mir-cap{font-size:11px;color:#8A7B66;letter-spacing:1.2px;margin-top:0}
   .kv{display:grid;grid-template-columns:82px 1fr;gap:7px 12px;margin-top:16px;font-size:12px}
-  .kv .k{color:#A8977C}
+  .kv .k{color:#8A7B66}
   .kv .v{color:var(--ink2)}
   .quote{margin-top:16px;padding:10px 0 0;border-top:1px solid var(--line);
          font-size:11.5px;line-height:1.9;color:#6E6048}
-  .src{margin-top:10px;font-size:10.5px;color:#A8977C;word-break:break-all;line-height:1.9}
+  .src{margin-top:10px;font-size:11px;color:#8A7B66;word-break:break-all;line-height:1.9}
   .src a{color:#8A6E4B}
   @media (max-width:1100px){.g-map,.g2,.g3{grid-template-columns:1fr}
     .kpis{grid-template-columns:1fr 1fr}.lede{display:none}}
@@ -195,6 +197,7 @@
     #intro *{animation:none!important;transition:none!important}
     #intro h1,#intro .sub,#intro .hint,#intro .seal{opacity:1!important}
     #intro .mtn{opacity:1!important}
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   }
 
   /* ---------- 动态背景 ---------- */
@@ -218,10 +221,12 @@
                justify-content:center;font-family:"Noto Serif SC","SimSun",serif;font-size:22px;
                box-shadow:0 2px 6px rgba(147,69,47,.22);margin-bottom:14px}
   .tcard .tname{font-family:"Noto Serif SC","SimSun",serif;font-size:17px;color:var(--ink);letter-spacing:1px}
-  .tcard .tmeta{font-size:10.5px;color:#A4937A;margin-top:5px;letter-spacing:.4px}
+  .tcard .tmeta{font-size:11px;color:#8A7B66;margin-top:5px;letter-spacing:.4px}
   .tcard .tdesc{font-size:11.5px;line-height:1.75;color:#5E5344;margin-top:9px;flex:1}
-  .tcard .tgo{font-size:10.5px;color:var(--gold);margin-top:8px;letter-spacing:1px}
+  .tcard .tgo{font-size:11px;color:var(--gold);margin-top:8px;letter-spacing:1px}
   @media (max-width:1200px){.treasures{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:900px){.treasures{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.treasures{grid-template-columns:1fr}}
 
 
   /* ---------- 实景开场 ---------- */
@@ -247,17 +252,17 @@
 
   /* ---------- 搜索 ---------- */
   .search{display:flex;align-items:center;gap:6px;border:1px solid var(--line);padding:0 8px;height:28px}
-  .search input{border:none;background:none;outline:none;font-size:11.5px;width:132px;color:var(--ink2);font-family:inherit}
-  .search input::placeholder{color:#B4A288}
+  .search input{border:none;background:none;font-size:11.5px;width:132px;color:var(--ink2);font-family:inherit}
+  .search input::placeholder{color:#8A7B66}
 
   /* ---------- 对比 ---------- */
   .cmpbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
   .cmpbar select{padding:5px 8px;border:1px solid var(--line);background:transparent;font-size:11.5px;color:var(--ink2);font-family:inherit}
-  .cmp-note{font-size:10.5px;color:#A4937A}
+  .cmp-note{font-size:11px;color:#8A7B66}
   table.cmp{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:8px}
-  table.cmp th{text-align:left;color:#8C7C63;font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line);font-size:10.5px;letter-spacing:.5px}
+  table.cmp th{text-align:left;color:#6E6048;font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.5px}
   table.cmp td{padding:6px 8px;border-bottom:1px solid var(--line2)}
-  table.cmp td:first-child{color:#8C7C63;width:78px}
+  table.cmp td:first-child{color:#6E6048;width:78px}
 
   #intro .sub{color:#3E3020!important;font-size:15px!important;
               text-shadow:0 1px 14px rgba(255,252,244,1),0 0 28px rgba(255,252,244,.95)!important}
@@ -302,32 +307,32 @@
   .mpage.on{display:flex}
   .msheet{background:#FBF7EC;border:1px solid #DCCBAA;width:min(1060px,96vw);max-height:92vh;overflow:auto;
           position:relative;padding:28px 32px 26px}
-  .msheet .close{position:absolute;right:16px;top:12px;border:none;background:none;font-size:22px;color:#B4A288;cursor:pointer}
-  .mtag{font-size:11px;letter-spacing:2px;color:#A08A64}
+  .msheet .close{position:absolute;right:16px;top:12px;border:none;background:none;font-size:22px;color:#8A7B66;cursor:pointer}
+  .mtag{font-size:11px;letter-spacing:2px;color:#8A7B66}
   .msheet h2{font-family:"Noto Serif SC","STZhongsong","SimSun",serif;font-size:30px;letter-spacing:3px;color:#231C15;margin:8px 0 4px}
-  .mrate{font-size:12px;color:#8C7C63}
+  .mrate{font-size:12px;color:#6E6048}
   .mrate b{color:#93452F;font-size:16px;font-family:"Noto Serif SC",serif;margin-right:3px}
   .mbody{display:grid;grid-template-columns:340px 1fr;gap:26px;margin-top:22px}
   .mimg{background:#EFE7D5;border:1px solid #E4D7BE;height:300px;overflow:hidden;position:relative}
   .mimg img{width:100%;height:100%;object-fit:cover}
   .mimg .cap{position:absolute;left:0;right:0;bottom:0;background:rgba(28,20,14,.62);color:#F4E7C9;
              font-size:11px;padding:6px 10px;letter-spacing:.5px}
-  .mimg .none{display:flex;align-items:center;justify-content:center;height:100%;color:#A4937A;font-size:12px}
+  .mimg .none{display:flex;align-items:center;justify-content:center;height:100%;color:#8A7B66;font-size:12px}
   .mintro{font-size:13.5px;line-height:2;color:#3E342A}
   .mfacts{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:16px;font-size:12px}
-  .mfacts .k{color:#A08A64;font-size:10.5px;letter-spacing:1px}
+  .mfacts .k{color:#8A7B66;font-size:11px;letter-spacing:1px}
   .mfacts .v{color:#3E342A;margin-top:1px}
   .mquote{margin-top:18px;padding-top:14px;border-top:1px solid #E4D7BE;font-size:11.5px;line-height:1.9;color:#6E6048}
-  .msrc{margin-top:8px;font-size:10.5px;color:#A8977C;word-break:break-all;line-height:1.8}
+  .msrc{margin-top:8px;font-size:11px;color:#8A7B66;word-break:break-all;line-height:1.8}
   .msrc a{color:#8A6E4B}
-  .mnear{margin-top:20px;padding-top:14px;border-top:1px solid #E4D7BE;font-size:11.5px;color:#8C7C63}
+  .mnear{margin-top:20px;padding-top:14px;border-top:1px solid #E4D7BE;font-size:11.5px;color:#6E6048}
   .mnear .chip2{display:inline-block;margin:6px 6px 0 0;padding:4px 10px;border:1px solid #E1D4B8;
-                color:#6B5D4A;cursor:pointer}
+                color:#6B5D4A;cursor:pointer;background:none;font-family:inherit;font-size:11.5px}
   .mnear .chip2:hover{background:#F3E8D0}
   @media (max-width:900px){.mbody{grid-template-columns:1fr}.mimg{height:220px}}
 
   /* 纸面纵深 */
-  body:after{content:";position:fixed;inset:0;pointer-events:none;z-index:0;
+  body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
     background:radial-gradient(120% 95% at 50% -10%,rgba(255,252,244,.55),transparent 55%),
                radial-gradient(120% 90% at 50% 110%,rgba(150,112,64,.10),transparent 60%)}
 
@@ -360,7 +365,7 @@
   #intro .mount{position:absolute;left:0;right:0;height:20px;background:#2A1A12;opacity:.92}
   #intro .mount.top{top:0}
   #intro .mount.bot{bottom:0}
-  #intro .credit{position:absolute;left:16px;bottom:26px;z-index:4;font-size:9.5px;letter-spacing:.5px;color:rgba(30,20,12,.55)}
+  #intro .credit{position:absolute;left:16px;bottom:26px;z-index:4;font-size:11px;letter-spacing:.5px;color:rgba(30,20,12,.55)}
   #intro.mode2 .credit{display:none}
   #intro .center{position:relative;z-index:3;text-align:left;padding-left:9%;transform:translate(-210px,-30px)}
   #intro h1{font-family:"Noto Serif SC","STZhongsong","SimSun",serif;font-size:92px;letter-spacing:16px;
@@ -383,8 +388,8 @@
   .mcard{border:1px solid #E4D7BE;background:#FFFDF8;cursor:pointer;position:relative;overflow:hidden}
   .mcard img{width:100%;height:120px;object-fit:cover;display:block}
   .mcard .mn{font-size:11.5px;padding:6px 8px 2px;color:#2A241C;font-weight:600}
-  .mcard .me{font-size:10px;padding:0 8px 7px;color:#A4937A}
-  .mcard .badge-hero{position:absolute;left:6px;top:6px;background:#93452F;color:#FBF4E4;font-size:9.5px;
+  .mcard .me{font-size:11px;padding:0 8px 7px;color:#8A7B66}
+  .mcard .badge-hero{position:absolute;left:6px;top:6px;background:#93452F;color:#FBF4E4;font-size:11px;
     padding:2px 6px;letter-spacing:1px}
 
 
@@ -445,17 +450,35 @@
     linear-gradient(180deg,rgba(20,14,10,0) 55%,rgba(20,14,10,.28) 100%)}
   @keyframes panzoom2{from{transform:scale(1.01) translateX(-8px)}to{transform:scale(1.06) translateX(18px)}}
 
+  /* ---------- 移动端适配 ---------- */
+  @media (max-width:900px){
+    body{overflow:auto}
+    main{height:auto;overflow:visible;padding:14px 14px 26px}
+    .tabs{overflow-x:auto;-webkit-overflow-scrolling:touch;flex:1 1 100%;-webkit-overflow-scrolling:touch}
+    .filters{margin-left:0;flex:1 1 100%}
+    .bar{gap:10px}
+  }
+  @media (max-width:560px){
+    .kpis{grid-template-columns:1fr 1fr}
+    .kpi{padding:11px 12px}
+  }
+
+  /* 键盘焦点可见性 */
+  :where(select, input, button, [role="button"]):focus-visible{
+    outline:2px solid #93452F;outline-offset:2px;border-radius:2px;
+  }
+
 </style>
 </head>
 <body>
 <div id="intro">
   <div class="scrollwrap">
     <div class="paint">
-      <video class="v" muted playsinline preload="auto" poster="images/intro_poster.jpg">
+      <video class="v" muted playsinline preload="none" poster="images/intro_poster.jpg">
         <source src="images/intro.mp4" type="video/mp4">
       </video>
-      <img class="art" src="images/qjs_wide.jpg" alt="">
-      <img class="rivermask" src="images/hh_river.png" alt="">
+      <img class="art" src="images/qjs_wide.jpg" alt="" loading="lazy" decoding="async">
+      <img class="rivermask" src="images/hh_river.png" alt="" loading="lazy" decoding="async">
       <div class="flow"></div>
       <svg class="water" viewBox="0 0 1400 724" preserveAspectRatio="xMidYMid slice">
         <defs><filter id="wsoft"><feGaussianBlur stdDeviation=".8"/></filter></defs>
@@ -687,6 +710,22 @@
   const $ = id => document.getElementById(id);
   const fmt = (v,n=2)=> v==null? "—" : (+v).toFixed(n);
 
+  /* 无障碍工具：图表加 role=img + aria-label；元素提升为键盘可聚焦的按钮 */
+  function setChartA11y(key, label){
+    const el = $("c-"+key);
+    if(el){ el.setAttribute("role","img"); el.setAttribute("aria-label", label); }
+  }
+  function asButton(el, fn, opts){
+    opts = opts||{};
+    el.setAttribute("role","button");
+    el.setAttribute("tabindex","0");
+    if(opts.pressed!==undefined) el.setAttribute("aria-pressed", String(!!opts.pressed));
+    if(opts.label) el.setAttribute("aria-label", opts.label);
+    el.addEventListener("keydown", e=>{
+      if(e.key==="Enter" || e.key===" "){ e.preventDefault(); fn(e); }
+    });
+  }
+
   function baseRows(){
     return P.filter(d =>
       (state.province==="全部" || d.province===state.province) &&
@@ -705,7 +744,7 @@
     if(!charts[name]) charts[name] = echarts.init($("c-"+name), null, {renderer:"canvas"});
     return charts[name];
   }
-  const AX = {axisLine:{lineStyle:{color:"#DCCDB0"}},axisLabel:{color:"#8C7C63",fontSize:10.5},splitLine:{lineStyle:{color:"#F2EAD8"}}};
+  const AX = {axisLine:{lineStyle:{color:"#DCCDB0"}},axisLabel:{color:"#6E6048",fontSize:11},splitLine:{lineStyle:{color:"#F2EAD8"}}};
   const TXT = {fontFamily:"Microsoft YaHei",color:"#4B4238"};
 
   /* ---------- 河卷：真实河道 ---------- */
@@ -794,12 +833,14 @@
         trib.appendChild(el);
         tribEls.push(el);
       }
-      const el=document.createElement("div");
-      el.className="dot";
+      const el=document.createElement("button");
+      el.type="button";
+      el.className="dot-btn";
       const size = 4.2 + Math.sqrt(dm.collectionWan||0)*0.4;
-      el.style.cssText = `left:${x/VB.w*100}%;top:${y/VB.h*100}%;width:${size}px;height:${size}px`;
+      el.style.cssText = `left:${x/VB.w*100}%;top:${y/VB.h*100}%;--s:${size}px`;
       el.dataset.p = dm.province; el.dataset.id = dm.id; el.dataset.r = reachOf(dm.province);
-      el.innerHTML = `<i class="lbl">${dm.name}</i>`;
+      el.setAttribute("aria-label", dm.name + "，点击查看详情");
+      el.innerHTML = `<span class="dot"></span><i class="lbl">${dm.name}</i>`;
       el.onclick = ()=> openDetail(dm);
       box.appendChild(el);
       dotEls.push(el);
@@ -844,20 +885,24 @@
   function buildLegend(){
     const cnt = {};
     P.forEach(d=>cnt[d.province]=(cnt[d.province]||0)+1);
-    let h = `<span class="chip on" data-p="全部">全部 · ${P.length}</span>`;
+    let h = `<button type="button" class="chip on" data-p="全部" aria-pressed="true">全部 · ${P.length}</button>`;
     Object.keys(PC).forEach(p=>{
-      h += `<span class="chip" data-p="${p}">${p} · ${cnt[p]||0}</span>`;
+      h += `<button type="button" class="chip" data-p="${p}" aria-pressed="false">${p} · ${cnt[p]||0}</button>`;
     });
     $("legend").innerHTML = h;
     $("legend").querySelectorAll(".chip").forEach(c=>{
       c.onclick = ()=>{ state.reach=null; state.province = (state.province===c.dataset.p)?"全部":c.dataset.p; syncLegend(); renderAll(); };
       c.onmouseenter = ()=>{ if(c.dataset.p!=="全部") dotEls.forEach(el=>{
-        if(el.dataset.p===c.dataset.p){ el.style.transform="translate(-50%,-50%) scale(1.6)"; el.style.zIndex=7; } }); };
-      c.onmouseleave = ()=>{ dotEls.forEach(el=>{ el.style.transform=""; el.style.zIndex=""; }); };
+        if(el.dataset.p===c.dataset.p){ const d=el.querySelector(".dot"); if(d){ d.style.transform="scale(1.6)"; } el.style.zIndex=7; } }); };
+      c.onmouseleave = ()=>{ dotEls.forEach(el=>{ const d=el.querySelector(".dot"); if(d){ d.style.transform=""; } el.style.zIndex=""; }); };
     });
   }
   function syncLegend(){
-    $("legend").querySelectorAll(".chip").forEach(c=>c.classList.toggle("on", c.dataset.p===state.province));
+    $("legend").querySelectorAll(".chip").forEach(c=>{
+      const on = c.dataset.p===state.province;
+      c.classList.toggle("on", on);
+      c.setAttribute("aria-pressed", String(on));
+    });
   }
 
   /* ---------- 各图 ---------- */
@@ -900,6 +945,7 @@
       if(p.seriesType==="scatter"){ const d=P.find(x=>x.id===p.data.id); if(d) openDetail(d); }
       else if(p.name && SHORT[p.name]){ state.reach=null; state.province = state.province===SHORT[p.name]?"全部":SHORT[p.name]; syncLegend(); renderAll(); }
     });
+    setChartA11y("map", "沿河分布地图，" + Object.keys(cnt).map(p=>p+" "+cnt[p]+" 家，藏品 "+sum[p].toFixed(2)+" 万件").join("、"));
   }
 
   function renderRank(){
@@ -912,10 +958,11 @@
       yAxis:{type:"category",data:arr.map(a=>a[0]),axisLabel:{color:"#4C4335",fontSize:11},axisLine:{show:false},axisTick:{show:false}},
       series:[{type:"bar",data:arr.map(a=>+a[1].toFixed(2)),barWidth:"56%",
         itemStyle:{color:(p)=>state.province!=="全部"&&p.name===state.province?"#93452F":"#B8863B",borderRadius:[0,2,2,0]},
-        label:{show:true,position:"right",color:"#8A6E4B",fontSize:10.5,formatter:"{c} 万"}}]
+        label:{show:true,position:"right",color:"#8A6E4B",fontSize:11,formatter:"{c} 万"}}]
     }, true);
     get("rank").off("click");
     get("rank").on("click", p=>{ state.reach=null; state.province = state.province===p.name?"全部":p.name; syncLegend(); renderAll(); });
+    setChartA11y("rank", "省份藏品合计，" + arr.map(a=>a[0]+" "+a[1].toFixed(2)+" 万件").join("、"));
   }
 
   function renderTop(){
@@ -923,15 +970,16 @@
     get("top").setOption({
       grid:{left:120,right:54,top:8,bottom:6},
       xAxis:{type:"value",...AX},
-      yAxis:{type:"category",data:rs.map(d=>d.name),axisLabel:{color:"#4C4335",fontSize:10.5},axisLine:{show:false},axisTick:{show:false}},
+      yAxis:{type:"category",data:rs.map(d=>d.name),axisLabel:{color:"#4C4335",fontSize:11},axisLine:{show:false},axisTick:{show:false}},
       series:[{type:"bar",data:rs.map(d=>({value:+d.collectionWan.toFixed(2),id:d.id,raw:d.collectionRaw,approx:d.collectionType==="概数"})),
         barWidth:"60%",
         itemStyle:{color:p=>p.data.approx?"#D8C3A0":"#8A5A3B",borderRadius:[0,5,5,0]},
-        label:{show:true,position:"right",fontSize:10,color:"#8A6E4B",
+        label:{show:true,position:"right",fontSize:11,color:"#8A6E4B",
           formatter:p=>(p.data.approx?"≥":"")+p.data.value}}]
     }, true);
     get("top").off("click");
     get("top").on("click", p=>{ const d=P.find(x=>x.id===p.data.id); if(d) openDetail(d); });
+    setChartA11y("top", "藏品量前十五位，" + rs.map(d=>d.name+" "+(d.collectionType==="概数"?"约 ":"")+d.collectionWan.toFixed(2)+" 万件").join("、"));
   }
 
   function unitGroup(u){
@@ -946,11 +994,12 @@
     const data = Object.entries(c).map(([n,v])=>({name:n,value:v}));
     get("unit").setOption({
       tooltip:{trigger:"item",formatter:p=>`${p.name}：${p.value} 家（${p.percent}%）`},
-      legend:{bottom:0,textStyle:{color:"#8C7C63",fontSize:10},itemWidth:9,itemHeight:9,formatter:n=>`${n} · ${c[n]} 家`},
+      legend:{bottom:0,textStyle:{color:"#6E6048",fontSize:11},itemWidth:9,itemHeight:9,formatter:n=>`${n} · ${c[n]} 家`},
       color:["#8A5A3B","#B8863B","#D8C3A0","#E8DDC7"],
       series:[{type:"pie",radius:["48%","70%"],center:["50%","42%"],data,label:{show:false},labelLine:{show:false},
         itemStyle:{borderColor:"#FFFDF8",borderWidth:2}}]
     }, true);
+    setChartA11y("unit", "藏品计数单位，" + data.map(d=>d.name+" "+d.value+" 家").join("、"));
   }
 
   function typeGroup(t){
@@ -969,12 +1018,13 @@
     }));
     get("stack").setOption({
       tooltip:{trigger:"axis",axisPointer:{type:"shadow"}},
-      legend:{top:0,right:0,textStyle:{color:"#8C7C63",fontSize:10},itemWidth:9,itemHeight:9},
+      legend:{top:0,right:0,textStyle:{color:"#6E6048",fontSize:11},itemWidth:9,itemHeight:9},
       grid:{left:34,right:12,top:30,bottom:22},
-      xAxis:{type:"category",data:provs,axisLine:{lineStyle:{color:"#DCCDB0"}},axisLabel:{color:"#4C4335",fontSize:10.5}},
+      xAxis:{type:"category",data:provs,axisLine:{lineStyle:{color:"#DCCDB0"}},axisLabel:{color:"#4C4335",fontSize:11}},
       yAxis:{type:"value",...AX},
       series
     }, true);
+    setChartA11y("stack", "各省馆型构成，" + provs.map(p=>p+" 综合 "+rs.filter(d=>d.province===p&&typeGroup(d.type)==="综合").length+" 家、专题 "+rs.filter(d=>d.province===p&&typeGroup(d.type)==="专题").length+" 家、遗址 "+rs.filter(d=>d.province===p&&typeGroup(d.type)==="遗址").length+" 家").join("、"));
   }
 
   function renderFounded(){
@@ -987,10 +1037,11 @@
     });
     get("founded").setOption({
       grid:{left:32,right:10,top:12,bottom:26},
-      xAxis:{type:"category",data:labels,axisLabel:{color:"#8C7C63",fontSize:9,rotate:32},axisLine:{lineStyle:{color:"#DCCDB0"}}},
+      xAxis:{type:"category",data:labels,axisLabel:{color:"#6E6048",fontSize:11,rotate:32},axisLine:{lineStyle:{color:"#DCCDB0"}}},
       yAxis:{type:"value",...AX},
       series:[{type:"bar",data:counts,barWidth:"56%",itemStyle:{color:"#B98A4E",borderRadius:[4,4,0,0]}}]
     }, true);
+    setChartA11y("founded", "成立年份分布，" + labels.map((l,i)=>l+" "+counts[i]+" 家").join("、"));
   }
 
   function renderFree(){
@@ -998,12 +1049,13 @@
     rs.forEach(d=>{ const k=(d.free==="NA"||!d.free)?"未披露":d.free; c[k]=(c[k]||0)+1; });
     const data = Object.entries(c).map(([n,v])=>({name:n,value:v}));
     get("free").setOption({
-      tooltip:{trigger:"item"},
-      legend:{bottom:0,textStyle:{color:"#8C7C63",fontSize:10},itemWidth:9,itemHeight:9},
+      tooltip:{trigger:"item",formatter:p=>`${p.name}：${p.value} 家（${p.percent}%）`},
+      legend:{bottom:0,textStyle:{color:"#6E6048",fontSize:11},itemWidth:9,itemHeight:9},
       color:["#5C7A72","#93452F","#B8863B","#E8DDC7"],
       series:[{type:"pie",radius:["48%","70%"],center:["50%","42%"],data,label:{show:false},labelLine:{show:false},
         itemStyle:{borderColor:"#FFFDF8",borderWidth:2}}]
     }, true);
+    setChartA11y("free", "免费开放构成，" + data.map(d=>d.name+" "+d.value+" 家").join("、"));
   }
 
   function renderVisitors(){
@@ -1012,13 +1064,14 @@
     get("visitors").setOption({
       grid:{left:114,right:66,top:8,bottom:6},
       xAxis:{type:"value",...AX},
-      yAxis:{type:"category",data:rs.map(d=>d.name),axisLabel:{color:"#4C4335",fontSize:9.4},axisLine:{show:false},axisTick:{show:false}},
+      yAxis:{type:"category",data:rs.map(d=>d.name),axisLabel:{color:"#4C4335",fontSize:11},axisLine:{show:false},axisTick:{show:false}},
       series:[{type:"bar",data:rs.map(d=>({value:d.visitorsWan,id:d.id})),barWidth:"56%",
         itemStyle:{color:"#5C7A72",borderRadius:[0,4,4,0]},
-        label:{show:true,position:"right",fontSize:9.4,color:"#5C7A72",formatter:p=>p.value+" 万"}}]
+        label:{show:true,position:"right",fontSize:11,color:"#5C7A72",formatter:p=>p.value+" 万"}}]
     }, true);
     get("visitors").off("click");
     get("visitors").on("click", p=>{ const d=P.find(x=>x.id===p.data.id); if(d) openDetail(d); });
+    setChartA11y("visitors", "年参观量，" + rs.map(d=>d.name+" "+d.visitorsWan+" 万人次").join("、"));
     $("vis-tip").innerHTML = `当前筛选 ${rows().length} 家中，仅 <b>${rs.length}</b> 家有可用的<b>年度</b>参观量，其余 <b>${miss}</b> 家缺失或只给年均/累计值。缺失不插补，也不参与比较。`;
   }
 
@@ -1060,15 +1113,15 @@
     get("supply").setOption({
       grid:{left:50,right:46,top:10,bottom:8},
       xAxis:{type:"value",...AX},
-      yAxis:{type:"category",data:sarr0.map(a=>a.p),axisLabel:{color:"#4C4335",fontSize:10},axisLine:{show:false},axisTick:{show:false}},
+      yAxis:{type:"category",data:sarr0.map(a=>a.p),axisLabel:{color:"#4C4335",fontSize:11},axisLine:{show:false},axisTick:{show:false}},
       series:[{type:"bar",data:sarr0.map(a=>a.avg),barWidth:"52%",
         itemStyle:{color:"#B7A183",borderRadius:[0,4,4,0]},
-        label:{show:true,position:"right",fontSize:9.5,color:"#8A6E4B",formatter:"{c} 万"}}]
+        label:{show:true,position:"right",fontSize:11,color:"#8A6E4B",formatter:"{c} 万"}}]
     }, true);
 
     if(!hasRegion()){
       const msg = (text, sub)=>({title:{text,subtext:sub,left:"center",top:"42%",
-        textStyle:{color:"#8A7B66",fontSize:13,fontWeight:"normal"},subtextStyle:{color:"#B4A288",fontSize:11}}});
+        textStyle:{color:"#8A7B66",fontSize:13,fontWeight:"normal"},subtextStyle:{color:"#8A7B66",fontSize:11}}});
       get("quad").clear(); get("quad").setOption(msg("区域需求数据接入中","补齐 9 省统计公报后自动生成四象限"));
       get("supdem").clear(); get("supdem").setOption(msg("需求侧待接入","供给指数已可算，见左下"));
       get("demand").clear(); get("demand").setOption(msg("需求侧待接入","GDP / 人口 / 旅游收入"));
@@ -1090,14 +1143,14 @@
       xAxis:{type:"value",min:-2.2,max:2.2,...AX},
       yAxis:{type:"value",min:-2.2,max:2.2,...AX},
       graphic:[
-        {type:"text",left:"11%",top:"9%",style:{text:"高供给 · 低需求",fill:"#C9B79A",fontSize:10}},
-        {type:"text",right:"4%",top:"9%",style:{text:"双高",fill:"#C9B79A",fontSize:10}},
-        {type:"text",left:"11%",bottom:"12%",style:{text:"双低",fill:"#C9B79A",fontSize:10}},
-        {type:"text",right:"4%",bottom:"12%",style:{text:"低供给 · 高需求",fill:"#C9B79A",fontSize:10}}
+        {type:"text",left:"11%",top:"9%",style:{text:"高供给 · 低需求",fill:"#C9B79A",fontSize:11}},
+        {type:"text",right:"4%",top:"9%",style:{text:"双高",fill:"#C9B79A",fontSize:11}},
+        {type:"text",left:"11%",bottom:"12%",style:{text:"双低",fill:"#C9B79A",fontSize:11}},
+        {type:"text",right:"4%",bottom:"12%",style:{text:"低供给 · 高需求",fill:"#C9B79A",fontSize:11}}
       ],
       series:[{type:"scatter",data:pts,symbolSize:d=>10+Math.sqrt(d[2])*3,
         itemStyle:{color:p=>{const D=p.data.value[0],S=p.data.value[1];if(S>=0&&D>=0)return "#8A5A3B";if(S<0&&D>=0)return "#93452F";if(S<0&&D<0)return "#B7A183";return "#C99A56";},opacity:.9,borderColor:"#FBF7EC",borderWidth:1.2},
-        label:{show:true,formatter:p=>p.name,position:"top",fontSize:10,color:"#4C4335"},
+        label:{show:true,formatter:p=>p.name,position:"top",fontSize:11,color:"#4C4335"},
         labelLayout:{hideOverlap:true},
         markLine:{silent:true,symbol:"none",label:{show:false},lineStyle:{type:"dashed",color:"#C9B79A",width:1},
           data:[{xAxis:0},{yAxis:0}]}}]
@@ -1106,9 +1159,9 @@
     const sarr = provs.map((p,i)=>({p, s:+S[i].toFixed(2), d:+D[i].toFixed(2)})).sort((a,b)=>a.s-b.s);
     get("supdem").setOption({
       grid:{left:56,right:36,top:24,bottom:8},
-      legend:{top:0,right:0,textStyle:{color:"#8C7C63",fontSize:10},itemWidth:9,itemHeight:9},
+      legend:{top:0,right:0,textStyle:{color:"#6E6048",fontSize:11},itemWidth:9,itemHeight:9},
       xAxis:{type:"value",...AX},
-      yAxis:{type:"category",data:sarr.map(a=>a.p),axisLabel:{color:"#4C4335",fontSize:10.5},axisLine:{show:false},axisTick:{show:false}},
+      yAxis:{type:"category",data:sarr.map(a=>a.p),axisLabel:{color:"#4C4335",fontSize:11},axisLine:{show:false},axisTick:{show:false}},
       series:[
         {name:"供给指数",type:"bar",data:sarr.map(a=>a.s),barWidth:"34%",itemStyle:{color:"#8A5A3B",borderRadius:[0,3,3,0]}},
         {name:"需求指数",type:"bar",data:sarr.map(a=>a.d),barWidth:"34%",itemStyle:{color:"#B8863B",borderRadius:[0,3,3,0]}}
@@ -1119,25 +1172,29 @@
     get("supply").setOption({
       grid:{left:50,right:50,top:10,bottom:8},
       xAxis:{type:"value",...AX},
-      yAxis:{type:"category",data:sByAvg.map(a=>a.p),axisLabel:{color:"#4C4335",fontSize:10},axisLine:{show:false},axisTick:{show:false}},
+      yAxis:{type:"category",data:sByAvg.map(a=>a.p),axisLabel:{color:"#4C4335",fontSize:11},axisLine:{show:false},axisTick:{show:false}},
       series:[{type:"bar",data:sByAvg.map(a=>+agg[a.p].avg.toFixed(2)),barWidth:"52%",
         itemStyle:{color:"#B7A183",borderRadius:[0,4,4,0]},
-        label:{show:true,position:"right",fontSize:9.5,color:"#8A6E4B",formatter:"{c} 万"}}]
+        label:{show:true,position:"right",fontSize:11,color:"#8A6E4B",formatter:"{c} 万"}}]
     }, true);
 
     const dByGdp = [...sarr].sort((a,b)=>(reg[a.p]?.gdp_yi||0)-(reg[b.p]?.gdp_yi||0));
     get("demand").setOption({
       grid:{left:50,right:60,top:10,bottom:8},
       xAxis:{type:"value",...AX},
-      yAxis:{type:"category",data:dByGdp.map(a=>a.p),axisLabel:{color:"#4C4335",fontSize:10},axisLine:{show:false},axisTick:{show:false}},
+      yAxis:{type:"category",data:dByGdp.map(a=>a.p),axisLabel:{color:"#4C4335",fontSize:11},axisLine:{show:false},axisTick:{show:false}},
       series:[{type:"bar",data:dByGdp.map(a=>+((reg[a.p]?.gdp_yi||0)/10000).toFixed(2)),barWidth:"52%",
         itemStyle:{color:"#C99A56",borderRadius:[0,4,4,0]},
-        label:{show:true,position:"right",fontSize:9.5,color:"#8A6E4B",formatter:p=>p.value.toFixed(2)+" 万亿"}}]
+        label:{show:true,position:"right",fontSize:11,color:"#8A6E4B",formatter:p=>p.value.toFixed(2)+" 万亿"}}]
     }, true);
 
     const mismatch = sarr.filter(a=>(a.s>0&&a.d<0)||(a.s<0&&a.d>0)).map(a=>a.p);
     $("alloc-tip").innerHTML = `供给指数＝0.6×馆均藏品 + 0.4×免费开放率；需求指数＝0.55×人口 + 0.45×GDP（以 9 省全量为基准做 z 标准化）。旅游收入只有 5/9 省可比口径，暂不入指数，仅在提示中展示。
       当前错配省份：<b>${mismatch.join("、")||"无明显错配"}</b>。四象限只描述相对位置，不作因果推断。`;
+    setChartA11y("quad", "供给需求四象限，" + pts.map(p=>p.name+" 供给 "+p.value[1].toFixed(2)+"、需求 "+p.value[0].toFixed(2)+"、馆数 "+p.value[2]).join("、"));
+    setChartA11y("supdem", "省份供需对照，" + sarr.map(a=>a.p+" 供给 "+a.s.toFixed(2)+"、需求 "+a.d.toFixed(2)).join("、"));
+    setChartA11y("supply", "供给侧馆均藏品，" + sByAvg.map(a=>a.p+" "+agg[a.p].avg.toFixed(2)+" 万件").join("、"));
+    setChartA11y("demand", "需求侧GDP，" + dByGdp.map(a=>a.p+" "+((reg[a.p]?.gdp_yi||0)/10000).toFixed(2)+" 万亿元").join("、"));
   }
 
   /* ---------- 说明 ---------- */
@@ -1216,7 +1273,7 @@
     box.innerHTML = REACHES.map(r=>{
       const st = reachStats(r.key);
       const on = state.reach===r.key;
-      return `<div class="reach-card ${on?"on":""}" data-k="${r.key}">
+      return `<div class="reach-card ${on?"on":""}" data-k="${r.key}" role="button" tabindex="0" aria-pressed="${on}">
         <h5>${r.name}</h5>
         <div class="rsub">${r.sub}　·　${r.provs.join(" ")}</div>
         <div class="rstats"><span><b>${st.n}</b>家</span>
@@ -1225,13 +1282,14 @@
       </div>`;
     }).join("");
     if(rows().length>0 && REACHES.every(r=>reachStats(r.key).n===0)){
-      box.insertAdjacentHTML("beforeend", '<div style="grid-column:1/-1;font-size:11px;line-height:1.8;color:#A4937A;padding:6px 2px">当前筛选的博物馆不在黄河干流三段内（四川馆位于成都平原），河段统计为 0；可点“全部”查看河段。</div>');
+      box.insertAdjacentHTML("beforeend", '<div style="grid-column:1/-1;font-size:11px;line-height:1.8;color:#8A7B66;padding:6px 2px">当前筛选的博物馆不在黄河干流三段内（四川馆位于成都平原），河段统计为 0；可点“全部”查看河段。</div>');
     }
     box.querySelectorAll(".reach-card").forEach(c=>{
       c.onmouseenter = ()=>{ activeReach = c.dataset.k; paintRiver(); };
       c.onmouseleave = ()=>{ activeReach = null; paintRiver(); };
-      c.onclick = ()=>{ activeReach = null; state.reach = (state.reach===c.dataset.k)? null : c.dataset.k;
-                        renderAll(); };
+      const toggle = ()=>{ activeReach = null; state.reach = (state.reach===c.dataset.k)? null : c.dataset.k; renderAll(); };
+      c.onclick = toggle;
+      asButton(c, toggle, {pressed: state.reach===c.dataset.k});
     });
   }
   const ELEV = [[0,4500],[4,4100],[8,3500],[11,3300],[15,1520],[20,1100],[26,1000],
@@ -1258,18 +1316,18 @@
         const i=p[0].value[0]; const k=i<i1?"上游":(i<i2?"中游":"下游");
         return `河程 ${i} ｜ 海拔 ${p[0].value} m<br/>${k}`;
       }},
-      xAxis:{type:"value",min:0,max:n-1,axisLabel:{color:"#8C7C63",fontSize:9,formatter:v=>v===0?"河源":(v===n-1?"入海":"")},
+      xAxis:{type:"value",min:0,max:n-1,axisLabel:{color:"#6E6048",fontSize:11,formatter:v=>v===0?"河源":(v===n-1?"入海":"")},
              axisLine:{lineStyle:{color:"#DCCDB0"}},splitLine:{show:false}},
-      yAxis:{type:"value",name:"海拔 m",nameTextStyle:{color:"#A4937A",fontSize:9},
-             axisLabel:{color:"#8C7C63",fontSize:9},axisLine:{show:false},
+      yAxis:{type:"value",name:"海拔 m",nameTextStyle:{color:"#8A7B66",fontSize:11},
+             axisLabel:{color:"#6E6048",fontSize:11},axisLine:{show:false},
              splitLine:{lineStyle:{color:"#F1E8D6"}}},
       graphic:[
         {type:"text",left:((0+i1)/2/(n-1)*100).toFixed(1)+"%",top:2,
-         style:{text:"上游",fill:"#B29A72",fontSize:10,textAlign:"center"}},
+         style:{text:"上游",fill:"#B29A72",fontSize:11,textAlign:"center"}},
         {type:"text",left:((i1+i2)/2/(n-1)*100).toFixed(1)+"%",top:2,
-         style:{text:"中游",fill:"#B29A72",fontSize:10,textAlign:"center"}},
+         style:{text:"中游",fill:"#B29A72",fontSize:11,textAlign:"center"}},
         {type:"text",left:((i2+n-1)/2/(n-1)*100).toFixed(1)+"%",top:2,
-         style:{text:"下游",fill:"#B29A72",fontSize:10,textAlign:"center"}}
+         style:{text:"下游",fill:"#B29A72",fontSize:11,textAlign:"center"}}
       ],
       series:[{type:"line",data:xs.map((x,i)=>[x,ys[i]]),smooth:true,symbol:"none",
         lineStyle:{color:"#8A5A3B",width:2.0},
@@ -1280,6 +1338,7 @@
           lineStyle:{color:"#C9B79A",type:"dashed",width:.8},
           data:[{xAxis:i1},{xAxis:i2}]}}]
     }, true);
+    setChartA11y("profile", "黄河河段海拔剖面，自河源约 4500 米降至入海 0 米，分上游、中游、下游三段");
   }
   function renderAll(){
     renderKPI(); paintRiver(); renderMap(); renderRank(); renderTop(); renderUnit(); renderStack();
@@ -1372,13 +1431,13 @@
     ).map(d=>d.name));
     const list = ARTS.filter(a=>a.hero && okNames.has(a.museum));
     if(!list.length){
-      grid.innerHTML = `<div style="grid-column:1/-1;padding:40px 0;text-align:center;color:#A4937A;font-size:12.5px">
+      grid.innerHTML = `<div style="grid-column:1/-1;padding:40px 0;text-align:center;color:#8A7B66;font-size:12.5px">
         当前筛选下没有镇馆之宝图，试试切换省份或清空搜索。</div>`;
       if(tipBox) tipBox.innerHTML = "当前筛选结果为空。";
       return;
     }
     grid.innerHTML = list.map(a=>`
-      <div class="tcard" data-m="${a.museum}">
+      <div class="tcard" data-m="${a.museum}" role="button" tabindex="0">
         <div class="timg"><img src="images/${a.slug}.jpg" alt="${a.name}" loading="lazy"></div>
         <div class="tname">${a.name}</div>
         <div class="tmeta">${a.museum} · ${a.era} · 镇馆之宝</div>
@@ -1386,10 +1445,12 @@
         <div class="tgo">查看该馆 →</div>
       </div>`).join("");
     grid.querySelectorAll(".tcard").forEach(el=>{
-      el.onclick = ()=>{
+      const open = ()=>{
         const hit = window.__APP.P.find(x=>x.name===el.dataset.m);
         if(hit) window.__APP.openDetail(hit);
       };
+      el.onclick = open;
+      asButton(el, open, {label: (el.querySelector(".tname")?.textContent||"") + "，查看该馆档案"});
     });
     if(tipBox) tipBox.innerHTML =
       `十二件镇馆之宝，每家一宝；当前筛选下显示 <b>${list.length}</b> 件。点击卡片查看该馆全部藏品与档案。`;
@@ -1414,20 +1475,25 @@
     ch.setOption({
       grid:{left:52,right:46,top:10,bottom:8},
       tooltip:{formatter:p=>`${p.name}　平均 ${p.value} 分（${arr.find(a=>a.p===p.name).n} 家）`},
-      xAxis:{type:"value",min:4,max:5,axisLabel:{color:"#8C7C63",fontSize:9},
+      xAxis:{type:"value",min:4,max:5,axisLabel:{color:"#6E6048",fontSize:11},
              splitLine:{lineStyle:{color:"#F1E8D6"}},axisLine:{lineStyle:{color:"#DCCDB0"}}},
-      yAxis:{type:"category",data:arr.map(a=>a.p),axisLabel:{color:"#4C4335",fontSize:10.5},
+      yAxis:{type:"category",data:arr.map(a=>a.p),axisLabel:{color:"#4C4335",fontSize:11},
              axisLine:{show:false},axisTick:{show:false}},
       series:[{type:"bar",data:arr.map(a=>+a.v.toFixed(2)),barWidth:"52%",
         itemStyle:{color:"#8A5A3B",borderRadius:[0,2,2,0]},
-        label:{show:true,position:"right",fontSize:10,color:"#8A6E4B",formatter:"{c}"}}]
+        label:{show:true,position:"right",fontSize:11,color:"#8A6E4B",formatter:"{c}"}}]
     });
+    el.setAttribute("role","img");
+    el.setAttribute("aria-label", "各省游客评分，" + arr.map(a=>a.p+" 平均 "+a.v.toFixed(2)+" 分").join("、"));
     window.addEventListener("resize",()=>ch.resize());
   }
 
   // 开场动画
   const intro = document.getElementById("intro");
   const _v = intro && intro.querySelector("video.v");
+  const _introMode = new URLSearchParams(location.search).get("intro") || "1";
+
+  // 按需加载视频：仅视频模式(intro=1)才触发 load，照片模式(intro=2)完全不下载 intro.mp4
   if(_v){
     _v.playbackRate = 1.25;
     _v.addEventListener("loadeddata", ()=>{ if(intro.classList.contains("mode1")){ intro.classList.add("has-video"); intro.classList.remove("photo-stage"); _v.play().catch(()=>{}); } });
@@ -1448,8 +1514,6 @@
     setTimeout(()=>{ if(intro.classList.contains("has-video") && !intro.classList.contains("photo-stage")) toPhoto(); }, 9000);
   }
 
-  const _introMode = new URLSearchParams(location.search).get("intro") || "1";
-  if(_introMode === "1" && _v) intro.classList.add("has-video");
   if(_introMode === "1" || _introMode === "2"){
     const art = document.querySelector("#intro .art");
     if(art){
@@ -1457,6 +1521,8 @@
       intro.classList.add(_introMode === "1" ? "mode1" : "mode2");
     }
   }
+  // 视频模式才加载视频；照片模式保持 preload=none，不请求 intro.mp4
+  if(_introMode === "1" && _v) intro.classList.add("has-video"), _v.load();
 
   if(intro){
     const q = new URLSearchParams(location.search);
@@ -1492,7 +1558,11 @@
   // 搜索
   const q = document.getElementById("q");
   if(q){
-    q.addEventListener("input", ()=>{ app.state.q = q.value.trim(); app.renderAll(); });
+    let qTimer = null;
+    q.addEventListener("input", ()=>{
+      clearTimeout(qTimer);
+      qTimer = setTimeout(()=>{ app.state.q = q.value.trim(); app.renderAll(); }, 250);
+    });
   }
 
   // 对比
@@ -1525,15 +1595,16 @@
     if(chart){
       chart.setOption({
         tooltip:{},
-        legend:{bottom:0,textStyle:{color:"#8C7C63",fontSize:10},itemWidth:10,itemHeight:10},
+        legend:{bottom:0,textStyle:{color:"#6E6048",fontSize:11},itemWidth:10,itemHeight:10},
         radar:{indicator:dims.map(([n])=>({name:n,max:1})),radius:"62%",center:["50%","46%"],
-          axisName:{color:"#6B5D4A",fontSize:10},
+          axisName:{color:"#6B5D4A",fontSize:11},
           splitLine:{lineStyle:{color:"#EDE3CC"}},splitArea:{areaStyle:{color:["#FBF7EC","#F7F1E3"]}},
           axisLine:{lineStyle:{color:"#E3D6BD"}}},
         series:[{type:"radar",symbolSize:4,
           data:items.map(d=>({name:d.name,value:dims.map(([,f])=>+f(d).toFixed(2))}))}],
         color:["#8A5A3B","#B8863B","#5C7A72"]
       }, true);
+      if(chartBox){ chartBox.setAttribute("role","img"); chartBox.setAttribute("aria-label", "博物馆对比雷达，" + items.map(d=>d.name).join("、") + "，维度为藏品、珍贵文物、年参观量、游客评分、免费开放"); }
     }
     let h = "<table class='cmp'><tr><th>指标</th>" + items.map(d=>`<th>${d.name}</th>`).join("") + "</tr>";
     const rows = [
@@ -1633,7 +1704,7 @@
       `${d.name}位于${d.provinceFull}${d.city}，${d.founded||"建馆年份不详"}年成立，属${d.type}类博物馆。` +
       (d.collectionRaw && d.collectionRaw!=="NA" ? `现有藏品${d.collectionRaw}${d.collectionUnit&&d.collectionUnit!=="NA"?d.collectionUnit:""}。` : "");
     document.getElementById("mp-intro").innerHTML =
-      intro + (t ? `<br/><span style="color:#8C7C63">代表藏品：${t.name}。${t.desc}</span>` : "");
+      intro + (t ? `<br/><span style="color:#6E6048">代表藏品：${t.name}。${t.desc}</span>` : "");
 
     const facts = [
       ["成立年份", d.founded ? d.founded+" 年" : "NA"],
@@ -1652,7 +1723,7 @@
 
     const near = P.filter(x=>x.province===d.province && x.name!==d.name).slice(0,4);
     document.getElementById("mp-near").innerHTML = "同省其他馆：" +
-      near.map(x=>`<span class="chip2" data-n="${x.name}">${x.name}</span>`).join("");
+      near.map(x=>`<button type="button" class="chip2" data-n="${x.name}">${x.name}</button>`).join("");
     document.querySelectorAll("#mp-near .chip2").forEach(c=>{
       c.onclick = ()=>{ const m = P.find(x=>x.name===c.dataset.n); if(m) open(m); };
     });
