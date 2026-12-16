@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -1292,7 +1292,7 @@
     if(!$("panel-"+tab)) tab="overview";
     document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on", x.dataset.tab===tab));
     document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("on", x.id==="panel-"+tab));
-    setTimeout(()=>Object.values(charts).forEach(c=>c.resize()),30);
+    setTimeout(()=>{ Object.values(charts).forEach(c=>c.resize()); (window.__EXTRA_CHARTS||[]).forEach(c=>c.resize()); },30);
   }
   document.querySelectorAll(".tabs button").forEach(b=>{ b.onclick=()=>activate(b.dataset.tab); });
 
@@ -1411,6 +1411,7 @@
   const el = document.getElementById("c-rating");
   if(el && window.echarts){
     const ch = echarts.init(el);
+    (window.__EXTRA_CHARTS = window.__EXTRA_CHARTS || []).push(ch);
     ch.setOption({
       grid:{left:52,right:46,top:10,bottom:8},
       tooltip:{formatter:p=>`${p.name}　平均 ${p.value} 分（${arr.find(a=>a.p===p.name).n} 家）`},
@@ -1521,7 +1522,7 @@
     const names = sels.map(s=>s.value);
     const items = names.map(n=>P.find(d=>d.name===n)).filter(Boolean);
     if(!items.length) return;
-    if(!chart && chartBox && window.echarts) chart = echarts.init(chartBox);
+    if(!chart && chartBox && window.echarts){ chart = echarts.init(chartBox); (window.__EXTRA_CHARTS = window.__EXTRA_CHARTS || []).push(chart); }
     if(chart){
       chart.setOption({
         tooltip:{},
@@ -1735,3 +1736,4 @@
 </script>
 </body>
 </html>
+
