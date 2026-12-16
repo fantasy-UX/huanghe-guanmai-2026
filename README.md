@@ -3,6 +3,7 @@
 《人工智能导论》实验四作品，《智能体编程》课程项目，两人合作完成。
 
 - 在线地址：https://fantasy-ux.github.io/huanghe-guanmai-2026/
+- 修改后的地址：[https://fantasy-ux.github.io/huanghe-guanmai-2026/](https://fantasy-ux.github.io/huanghe-guanmai-2026/review.html)
 - 数据版本：v1.2（2026-12-11）
 - 当前页面版本：v5（2026-12-14）—— 开场视频、省份背景、馆页、对比、搜索
 
