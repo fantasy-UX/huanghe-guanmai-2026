@@ -536,7 +536,7 @@
     <button data-tab="info">数据说明</button>
   </nav>
   <div class="filters">
-    <label class="search"><input id="q" type="search" placeholder="搜索馆名 / 城市" /></label>
+    <label class="search"><input id="q" type="search" name="hhm_q" placeholder="搜索馆名 / 城市" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="搜索馆名或城市" /></label>
     <select id="f-type"><option value="全部">全部馆型</option></select>
     <select id="f-level">
       <option value="全部">全部来源</option><option value="A">A 官网</option>
@@ -1493,6 +1493,8 @@
   // 搜索
   const q = document.getElementById("q");
   if(q){
+    // 防止浏览器自动填充历史：禁用自动完成，并在每次加载时换一个字段名
+    q.setAttribute("name", "hhm_q_" + Math.random().toString(36).slice(2, 10));
     q.addEventListener("input", ()=>{ app.state.q = q.value.trim(); app.renderAll(); });
   }
 
